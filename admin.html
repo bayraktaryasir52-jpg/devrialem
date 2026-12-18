@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devrialem | Yönetici Paneli</title>
+<style>
+body {
+  background:#101114;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:25px;
+}
+.container {
+  max-width:650px;
+  margin:40px auto;
+}
+h1 {color:#e32636;}
+input,textarea,button {
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  box-sizing:border-box;
+  border-radius:7px;
+  border:1px solid #444;
+}
+input,textarea {
+  background:#222;
+  color:white;
+}
+button {
+  background:#e32636;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+#panel {display:none;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>DEVRİALEM</h1>
+<h2>Yönetici Paneli</h2>
+
+<div id="login">
+<h3>Yönetici Girişi</h3>
+<input id="email" type="email" placeholder="E-posta">
+<input id="password" type="password" placeholder="Şifre">
+<button id="loginBtn">Giriş Yap</button>
+<p id="message"></p>
+</div>
+
+<div id="panel">
+<h3>Yeni Haber Yayımla</h3>
+<input id="title" placeholder="Haber başlığı">
+<input id="category" placeholder="Kategori (Otomobil, Teknoloji...)">
+<input id="image" placeholder="Fotoğraf bağlantısı (URL)">
+<textarea id="content" rows="9" placeholder="Haber metni"></textarea>
+<button id="publishBtn">Haberi Yayımla</button>
+<button id="logoutBtn">Çıkış Yap</button>
+<p id="result"></p>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import { getAuth, signInWithEmailAndPassword, signOut }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import { getFirestore, collection, addDoc, serverTimestamp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+// FIREBASE BİLGİLERİNİ BURAYA EKLEYECEĞİZ
+const firebaseConfig = {
+  apiKey: "AIzaSyCboJLtC1CMStDo--cXrjxzqtUuRsgtKLI",
+  authDomain: "devrialem-c249d.firebaseapp.com",
+  projectId: "devrialem-c249d",
+  storageBucket: "devrialem-c249d.firebasestorage.app",
+  messagingSenderId: "1033132545487",
+  appId: "1:1033132545487:web:2f01a091f4e84889362eba"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+    document.getElementById("login").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+  } catch(error) {
+    document.getElementById("message").textContent =
+      "Giriş başarısız. Bilgileri kontrol edin.";
+  }
+};
+
+document.getElementById("publishBtn").onclick = async () => {
+  const title = document.getElementById("title").value.trim();
+  const category = document.getElementById("category").value.trim();
+  const content = document.getElementById("content").value.trim();
+  const image = document.getElementById("image").value.trim();
+
+  if (!title || !category || !content) {
+    document.getElementById("result").textContent =
+      "Başlık, kategori ve haber metni zorunludur.";
+    return;
+  }
+
+  if (!auth.currentUser) return;
+
+  try {
+    await addDoc(collection(db, "haberler"), {
+      title,
+      category,
+      content,
+      image,
+      createdAt: serverTimestamp()
+    });
+
+    document.getElementById("result").textContent =
+      "Haber başarıyla yayımlandı!";
+
+    document.getElementById("title").value = "";
+    document.getElementById("category").value = "";
+    document.getElementById("content").value = "";
+    document.getElementById("image").value = "";
+
+  } catch(error) {
+    document.getElementById("result").textContent =
+      "Yayımlama başarısız: " + error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+  document.getElementById("panel").style.display = "none";
+  document.getElementById("login").style.display = "block";
+};
+</script>
+</body>
+</html>
