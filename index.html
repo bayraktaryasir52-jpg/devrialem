@@ -179,7 +179,7 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://www.g
   const haberListesi = document.getElementById("newsList");
 
   try {
-   const q = collection(db, "Haberler");
+   const q = collection(db, "haberler");
 
     const sonuc = await getDocs(q);
 
