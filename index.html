@@ -175,6 +175,64 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://www.g
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
  const db = getFirestore(app);
+ async function haberleriGetir() {
+  const haberListesi = document.getElementById("newsList");
+
+  try {
+    const q = query(
+      collection(db, "news"),
+      orderBy("createdAt", "desc")
+    );
+
+    const sonuc = await getDocs(q);
+
+    haberListesi.innerHTML = "";
+
+    sonuc.forEach((belge) => {
+      const haber = belge.data();
+
+      const kart = document.createElement("div");
+      kart.className = "card";
+
+      const foto = document.createElement("div");
+      foto.className = "photo";
+
+      if (haber.image) {
+        const img = document.createElement("img");
+        img.src = haber.image;
+        img.alt = haber.title || "Haber fotoğrafı";
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        foto.appendChild(img);
+      } else {
+        foto.textContent = "📰";
+      }
+
+      const icerik = document.createElement("div");
+      icerik.className = "content";
+
+      const kategori = document.createElement("small");
+      kategori.textContent = haber.category || "OTOMOBİL";
+
+      const baslik = document.createElement("h3");
+      baslik.textContent = haber.title || "Başlıksız haber";
+
+      const aciklama = document.createElement("p");
+      aciklama.textContent = haber.content || "";
+
+      icerik.append(kategori, baslik, aciklama);
+      kart.append(foto, icerik);
+      haberListesi.appendChild(kart);
+    });
+
+  } catch (error) {
+    console.error("Haberler yüklenemedi:", error);
+    haberListesi.textContent = "Haberler yüklenirken hata oluştu.";
+  }
+}
+
+haberleriGetir();
  
 </script>
 </body>
