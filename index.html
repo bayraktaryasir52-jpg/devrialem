@@ -180,7 +180,7 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://www.g
 
   try {
     const q = query(
-      collection(db, "news"),
+      collection(db, "Haberler"),
       orderBy("createdAt", "desc")
     );
 
