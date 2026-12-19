@@ -194,9 +194,9 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://www.g
       const foto = document.createElement("div");
       foto.className = "photo";
 
-     if (haber.resim) {
+     if (haber.image)
         const img = document.createElement("img");
-        img.src = haber.resim;
+       img.src = haber.image;
         img.alt = haber.title || "Haber fotoğrafı";
         img.style.width = "100%";
         img.style.height = "100%";
@@ -210,14 +210,13 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://www.g
       icerik.className = "content";
 
       const kategori = document.createElement("small");
-     kategori.textContent = haber.kategori || "OTOMOBİL";
+    kategori.textContent = haber.category || "OTOMOBİL";
 
       const baslik = document.createElement("h3");
-      baslik.textContent = haber["başlık"] || "Başlıksız haber";
-
+    baslik.textContent = haber.title || "Başlıksız haber";
       const aciklama = document.createElement("p");
-      aciklama.textContent = haber["içerik"] || "";
-
+      
+	aciklama.textContent = haber.content || "";
       icerik.append(kategori, baslik, aciklama);
       kart.append(foto, icerik);
       haberListesi.appendChild(kart);
