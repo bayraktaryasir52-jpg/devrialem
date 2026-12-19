@@ -8,12 +8,12 @@
 * {box-sizing:border-box}
 body {
  margin:0;
- background:#101114;
- color:white;
+ background:#ffffff;
+ color:#222222;
  font-family:Arial,sans-serif;
 }
 header {
- background:#181a20;
+ background:#ffffff;
  padding:24px 7%;
  border-bottom:3px solid #e32636;
 }
@@ -25,19 +25,19 @@ header {
 .logo span {color:#e32636}
 header p {color:#aaa;margin-bottom:0}
 nav {
- background:#22242b;
+ background:#ffffff;
  padding:15px 7%;
  display:flex;
  gap:25px;
  flex-wrap:wrap;
 }
-nav a {color:white;text-decoration:none;font-weight:bold}
+nav a {color:#222222;text-decoration:none;font-weight:bold}
 .hero {
  padding:75px 7%;
- background:linear-gradient(110deg,#292d35,#111114);
+ background:linear-gradient(110deg,#ffffff,#f2f2f2);
 }
 .hero h1 {font-size:48px;max-width:650px}
-.hero p {color:#bbb;font-size:18px}
+.hero p {color:#555;font-size:18px}
 .hero strong {color:#e32636}
 .container {padding:35px 7%}
 .section-title {
@@ -45,14 +45,22 @@ nav a {color:white;text-decoration:none;font-weight:bold}
  padding-left:12px;
 }
 .news {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:20px;
+  display:flex;
+  overflow-x:auto;
+  gap:20px;
+  padding-bottom:15px;
+  scroll-snap-type:x mandatory;
+}
+
+.news .card {
+  flex:0 0 280px;
+  scroll-snap-align:start;
 }
 .card {
- background:#1d2027;
- border-radius:9px;
- overflow:hidden;
+  background:#ffffff;
+  border:1px solid #eeeeee;
+  border-radius:12px;
+  overflow:hidden;
 }
 .card .photo {
  height:155px;
@@ -62,9 +70,9 @@ nav a {color:white;text-decoration:none;font-weight:bold}
  justify-content:center;
  font-size:45px;
 }
-.card .content {padding:18px}
-.card small {color:#e32636}
-.card h3 {line-height:1.4}
+.card .content {padding:18px;color:#222222}
+.card small {color:#e32636;font-weight:bold}
+.card h3 {line-height:1.4;color:#222222}
 footer {
  background:#181a20;
  text-align:center;
