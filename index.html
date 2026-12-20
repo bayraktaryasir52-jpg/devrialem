@@ -194,6 +194,39 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://www.g
      icerik.append(kategori, baslik, aciklama);
 		kart.append(foto, icerik);
       haberListesi.appendChild(kart);
+		kart.style.cursor = "pointer";
+
+kart.addEventListener("click", () => {
+  const detay = document.createElement("div");
+  detay.style.position = "fixed";
+  detay.style.inset = "0";
+  detay.style.background = "white";
+  detay.style.zIndex = "9999";
+  detay.style.padding = "25px";
+  detay.style.overflowY = "auto";
+
+  const kapat = document.createElement("button");
+  kapat.textContent = "✕ Kapat";
+  kapat.onclick = () => detay.remove();
+
+  const baslikDetay = document.createElement("h2");
+  baslikDetay.textContent = haber.title || haber["başlık"];
+
+  const metinDetay = document.createElement("p");
+  metinDetay.textContent = haber.content || haber["içerik"];
+
+  detay.append(kapat, baslikDetay);
+
+  if (haber.image || haber["resim"]) {
+    const resimDetay = document.createElement("img");
+    resimDetay.src = haber.image || haber["resim"];
+    resimDetay.style.width = "100%";
+    detay.appendChild(resimDetay);
+  }
+
+  detay.appendChild(metinDetay);
+  document.body.appendChild(detay);
+});
     });
 
   } catch (error) {
