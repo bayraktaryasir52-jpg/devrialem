@@ -84,7 +84,9 @@ footer {
  .hero h1 {font-size:34px}
  .logo {font-size:27px}
 }
+
 </style>
+	
 </head>
 <body>
 
@@ -221,7 +223,7 @@ kart.addEventListener("click", () => {
     const resimDetay = document.createElement("img");
     resimDetay.src = haber.image || haber["resim"];
   resimDetay.style.maxWidth = "100%";
-	  resimDetay.style.maxHeight = "300px";
+	  resimDetay.style.maxHeight = "75vh";
 resimDetay.style.objectFit = "contain";
 resimDetay.style.display = "block";
     detay.appendChild(resimDetay);
