@@ -168,7 +168,7 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://www.g
       const foto = document.createElement("div");
       foto.className = "photo";
 
-     if (haber.image)
+     if (haber.image) {
         const img = document.createElement("img");
        img.src = haber.image;
         img.alt = haber.title || "Haber fotoğrafı";
