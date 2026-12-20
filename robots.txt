@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bayraktaryasir52-jpg.github.io/devrialem/sitemap.xml
