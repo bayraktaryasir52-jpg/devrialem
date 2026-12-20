@@ -221,6 +221,9 @@ kart.addEventListener("click", () => {
     const resimDetay = document.createElement("img");
     resimDetay.src = haber.image || haber["resim"];
     resimDetay.style.width = "100%";
+	  resimDetay.style.maxHeight = "300px";
+resimDetay.style.objectFit = "contain";
+resimDetay.style.display = "block";
     detay.appendChild(resimDetay);
   }
 
